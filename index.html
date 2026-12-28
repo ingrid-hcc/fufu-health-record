@@ -69,7 +69,7 @@ input[type=file]::file-selector-button{font:inherit;min-height:44px;padding:8px 
 .pv{display:flex;flex-wrap:wrap;gap:8px}.pv button{padding:0;border:0;position:relative;width:84px;height:84px;overflow:hidden}.pv img{width:84px;height:84px;object-fit:cover;display:block}.pv span{position:absolute;inset:auto 0 0;background:#000a;color:#fff;font-size:13px}
 .empty{border:2px dashed var(--line);border-radius:12px;padding:32px 20px;text-align:center;margin-top:16px}.empty p{margin:0 auto 4px}
 .log{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:28px 24px;margin-top:20px}
-.log article{display:flex;flex-direction:column;gap:8px}
+.log article{display:flex;flex-direction:column;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px}.log h3{margin:0}.log .ph{margin-top:auto}
 .ph{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;border-radius:10px;overflow:hidden}
 .ph button{padding:0;border:0;border-radius:0;aspect-ratio:1;background:var(--line)}.ph button:only-child{grid-column:1/-1;aspect-ratio:4/3}.ph img{width:100%;height:100%;object-fit:cover;display:block}
 .log p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
@@ -235,7 +235,7 @@ const list=()=>{const all=[...state.logs].sort((a,b)=>a.t<b.t?1:-1),L=all.filter
  $('empty').hidden=!!L.length;if(all.length)$('emptyt').textContent='這個類型目前沒有照片。';
  $('log').replaceChildren(...L.map(q=>{const a=mk('article'),ph=mk('div','ph'),cap=q.k+' '+(q.t?day(q.t)+' '+q.t.slice(11,16):'（日期待補）');
   q.p.forEach(i=>{const n=shots.push({u:src(i),c:cap})-1,b=mk('button'),im=mk('img');b.type='button';b.setAttribute('aria-label','放大照片：'+cap);im.loading='lazy';im.alt=cap;im.src=src(i);b.append(im);b.onclick=()=>show(n);ph.append(b)});
-  a.append(ph,mk('h3','',cap));if(q.n)a.append(mk('p','',q.n));
+  a.append(mk('h3','',cap));if(q.n)a.append(mk('p','',q.n));a.append(ph);
   if(assets&&artifact){const act=mk('div','act'),e=mk('button','','修改'),d=mk('button','','刪除');e.type=d.type='button';e.onclick=()=>open(q);d.onclick=async()=>{if(!d.dataset.y){d.dataset.y=1;d.textContent='確定刪除？再按一次';setTimeout(()=>{delete d.dataset.y;d.textContent='刪除'},5000);return}if(busy)return;busy=true;d.disabled=true;$('note2').textContent='刪除中…';
    try{await put(state.logs.filter(z=>z.id!=q.id));for(const i of q.p)await assets.delete(i).catch(()=>{})}catch(x){busy=false;d.disabled=false;$('note2').textContent=why(x)}};act.append(e,d);a.append(act)}
   return a}))};
